@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Letter For You ♡</title>
+
+    <link rel="stylesheet" href="Love.css">
+    <script src="Love.js" defer></script>
+</head>
+
+<body>
+
+<!-- =================================
+     FIRST SCREEN
+================================= -->
+
+<section id="screen1" class="screen active">
+
+    <!-- ENVELOPE -->
+    <div class="envelope-wrap">
+
+        <div class="envelope" id="envelope">
+
+            <svg viewBox="0 0 180 120" id="envelopeSvg">
+
+                <!-- Envelope body -->
+                <rect x="10" y="15"
+                      width="160" height="95"
+                      rx="5"
+                      fill="#fff0e9"
+                      stroke="#dc7775"
+                      stroke-width="5"/>
+
+                <!-- Envelope flap -->
+                <path d="M12 18 L90 76 L168 18"
+                      fill="none"
+                      stroke="#dc7775"
+                      stroke-width="4"/>
+
+                <!-- Bottom folds -->
+                <path d="M12 107 L68 62"
+                      fill="none"
+                      stroke="#dc7775"
+                      stroke-width="3"/>
+
+                <path d="M168 107 L112 62"
+                      fill="none"
+                      stroke="#dc7775"
+                      stroke-width="3"/>
+
+                <!-- Heart seal -->
+                <path d="M90 84
+                    C80 74 62 64 72 53
+                    C80 44 89 54 90 59
+                    C94 49 105 45 112 54
+                    C122 68 101 78 90 84Z"
+                      fill="#dc7775"/>
+
+            </svg>
+
+        </div>
+
+        <div class="first-text">
+            ♡ Hi my beautiful girlfriend ♡
+        </div>
+
+        <div class="instruction" id="instruction">
+            Batohin mo ng mangga yung envelope love hehe🥭
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         BASKET
+    ================================= -->
+
+    <div id="basketContainer">
+
+        <svg id="basket" viewBox="0 0 240 220">
+
+            <!-- Basket handle -->
+            <path d="M35 105 C35 5 205 5 205 105"
+                  fill="none"
+                  stroke="#d99b50"
+                  stroke-width="9"
+                  stroke-linecap="round"/>
+
+            <!-- Basket body -->
+            <path d="M25 90
+                Q15 90 18 110
+                L32 170
+                Q40 210 120 210
+                Q200 210 208 170
+                L222 110
+                Q225 90 215 90 Z"
+                  fill="#c98b45"
+                  stroke="#9b6236"
+                  stroke-width="3"/>
+
+            <!-- Basket rim -->
+            <rect x="10" y="85"
+                  width="220" height="27"
+                  rx="10"
+                  fill="#e5ad65"
+                  stroke="#bd8040"
+                  stroke-width="2"/>
+
+            <!-- Woven basket details -->
+            <g fill="none"
+               stroke="#a66c36"
+               stroke-width="3"
+               stroke-linecap="round">
+
+                <path d="M35 125 Q55 145 75 125 Q95 145 115 125 Q135 145 155 125 Q175 145 195 125"/>
+
+                <path d="M30 155 Q50 175 70 155 Q90 175 110 155 Q130 175 150 155 Q170 175 190 155"/>
+
+                <path d="M45 185 Q65 200 85 185 Q105 200 125 185 Q145 200 165 185 Q185 200 195 185"/>
+
+            </g>
+
+        </svg>
+
+    </div>
+
+
+    <!-- =================================
+         LOADED MANGO
+    ================================= -->
+
+    <svg id="loadedMango" viewBox="0 0 120 120">
+
+        <!-- Mango stem -->
+        <path d="M59 31 Q55 15 65 8"
+              fill="none"
+              stroke="#70452d"
+              stroke-width="7"
+              stroke-linecap="round"/>
+
+        <!-- Mango leaf -->
+        <path d="M63 18 Q85 -2 108 12 Q100 39 68 31 Z"
+              fill="#72cf42"
+              stroke="#252525"
+              stroke-width="3"/>
+
+        <path d="M67 27 Q85 17 104 13"
+              fill="none"
+              stroke="#3b8c32"
+              stroke-width="2"/>
+
+        <!-- Mango fruit -->
+        <path d="M60 31
+            C27 23 12 48 16 78
+            C19 108 49 119 76 105
+            C103 90 111 55 88 38
+            C80 32 70 30 60 31 Z"
+              fill="#ffb323"
+              stroke="#252525"
+              stroke-width="4"/>
+
+        <!-- Mango shading -->
+        <path d="M17 78
+            C19 108 49 119 76 105
+            C91 97 102 80 104 64
+            C93 88 57 105 26 94 Z"
+              fill="#df9020"/>
+
+        <!-- Shine -->
+        <ellipse cx="39" cy="49"
+                 rx="13" ry="6"
+                 transform="rotate(-30 39 49)"
+                 fill="#ffe39b"/>
+
+    </svg>
+
+
+    <!-- =================================
+         FLYING MANGO
+    ================================= -->
+
+    <svg id="projectile" viewBox="0 0 120 120">
+
+        <!-- Mango stem -->
+        <path d="M59 31 Q55 15 65 8"
+              fill="none"
+              stroke="#70452d"
+              stroke-width="7"
+              stroke-linecap="round"/>
+
+        <!-- Mango leaf -->
+        <path d="M63 18 Q85 -2 108 12 Q100 39 68 31 Z"
+              fill="#72cf42"
+              stroke="#252525"
+              stroke-width="3"/>
+
+        <path d="M67 27 Q85 17 104 13"
+              fill="none"
+              stroke="#3b8c32"
+              stroke-width="2"/>
+
+        <!-- Mango fruit -->
+        <path d="M60 31
+            C27 23 12 48 16 78
+            C19 108 49 119 76 105
+            C103 90 111 55 88 38
+            C80 32 70 30 60 31 Z"
+              fill="#ffb323"
+              stroke="#252525"
+              stroke-width="4"/>
+
+        <!-- Mango shading -->
+        <path d="M17 78
+            C19 108 49 119 76 105
+            C91 97 102 80 104 64
+            C93 88 57 105 26 94 Z"
+              fill="#df9020"/>
+
+        <!-- Shine -->
+        <ellipse cx="39" cy="49"
+                 rx="13" ry="6"
+                 transform="rotate(-30 39 49)"
+                 fill="#ffe39b"/>
+
+    </svg>
+
+
+    <!-- BASKET INSTRUCTION -->
+    <div id="basketLabel">
+        Click to throw
+    </div>
+
+</section>
+
+
+<!-- =================================
+     SECOND SCREEN
+================================= -->
+
+<section id="screen2" class="screen">
+
+    <div class="window">
+
+        <div class="window-header">
+            <span>My Lovie</span>
+            <span>－ □ ×</span>
+        </div>
+
+        <div class="hearts">♥　♥　♥</div>
+
+        <div class="content">
+
+            <div class="question">
+                Do you still have expectation that I can change po
+            </div>
+
+            <div class="cat">
+                <img src="https://i.pinimg.com/736x/e9/f6/36/e9f63675fa85770c13c3d726f3313a37.jpg"
+                     alt="Cute cat and heart">
+            </div>
+
+            <div class="buttons" id="buttonArea">
+
+                <button class="btn" id="yesBtn">
+                    YES
+                </button>
+
+                <button class="btn" id="noBtn">
+                    NO
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     THIRD SCREEN
+================================= -->
+
+<section id="screen3" class="screen">
+
+    <div class="window">
+
+        <div class="window-header">
+            <span>LOVE</span>
+            <span>－ □ ×</span>
+        </div>
+
+        <div class="hearts">♥　♥　♥</div>
+
+        <div class="content">
+
+            <div class="final-title">
+                Yeeehheyyyy mwaaa mwaaa!
+            </div>
+
+
+            <div class="final-message">
+
+                I will do everythingggg and I will not dissapoint you love! ♡
+
+                <br><br>
+                Ibabalik ko ang dating ako magiging consistent na ako at mas mag e-effort pa ako
+                <br>
+
+
+                <br><br>
+
+                See you mamayang hapon love
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

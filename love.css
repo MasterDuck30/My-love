@@ -1,0 +1,541 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fff7f3;
+    color: #784b50;
+    font-family: "Trebuchet MS", sans-serif;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* BACKGROUND */
+body::before {
+    content: "♥  ♡  ♥  ♡  ♥  ♡  ♥  ♡  ♥";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    color: #e9b9b8;
+    opacity: .3;
+    font-size: 30px;
+    line-height: 100px;
+    letter-spacing: 25px;
+    word-spacing: 15px;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+
+/* SCREENS */
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(.96) translateY(12px);
+
+    transition:
+        opacity .55s ease,
+        transform .55s ease,
+        visibility .55s;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0);
+}
+
+#screen1 {
+    touch-action: none;
+}
+
+/* =================================
+   ENVELOPE
+================================= */
+
+.envelope-wrap {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: max-content;
+    max-width: 95%;
+    text-align: center;
+}
+
+.envelope {
+    width: 160px;
+    height: 110px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: float 2.4s ease-in-out infinite;
+}
+
+#envelopeSvg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.envelope.hit {
+    animation: envelopeHit .65s ease forwards;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes envelopeHit {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    35% {
+        transform: scale(1.15) rotate(-8deg);
+    }
+
+    100% {
+        transform: scale(.05) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+.first-text {
+    margin-top: 18px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.instruction {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #b8757d;
+}
+
+
+/* =================================
+   BASKET
+================================= */
+
+#basketContainer {
+    position: fixed;
+    left: 50%;
+    bottom: 15px;
+
+    width: 220px;
+    height: 220px;
+
+    transform: translateX(-50%);
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+#basket {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+/* =================================
+   LOADED MANGO
+================================= */
+
+#loadedMango {
+    position: fixed;
+
+    width: 65px;
+    height: 65px;
+
+    left: 50%;
+    bottom: 125px;
+
+    transform: translateX(-50%);
+
+    z-index: 15;
+    pointer-events: none;
+
+    transform-origin: center;
+    overflow: visible;
+}
+
+/* =================================
+   FLYING MANGO
+================================= */
+
+#projectile {
+    position: fixed;
+
+    width: 65px;
+    height: 65px;
+
+    left: 0;
+    top: 0;
+
+    display: none;
+
+    z-index: 30;
+    pointer-events: none;
+
+    transform-origin: center;
+    overflow: visible;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+    #basketContainer {
+        width: 185px;
+        height: 185px;
+        bottom: 20px;
+    }
+
+    #loadedMango,
+    #projectile {
+        width: 58px;
+        height: 58px;
+    }
+
+    #loadedMango {
+        bottom: 115px;
+    }
+}
+
+
+/* =================================
+   LOADED MANGO
+================================= */
+
+#loadedMango {
+    position: fixed;
+
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+
+    left: 50%;
+    bottom: 125px;
+
+    transform: translateX(-50%);
+
+    z-index: 15;
+    pointer-events: none;
+
+    transform-origin: center;
+    will-change: transform;
+}
+
+/* =================================
+   FLYING MANGO
+================================= */
+
+#projectile {
+    position: fixed;
+
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+
+    left: 0;
+    top: 0;
+
+    display: none;
+
+    z-index: 30;
+    pointer-events: none;
+
+    transform-origin: center;
+    will-change: left, top, transform;
+}
+
+/* BASKET INSTRUCTION */
+#basketLabel {
+    position: fixed;
+
+    left: 50%;
+    bottom: 5px;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90vw;
+
+    color: #b8757d;
+    font-size: 12px;
+    text-align: center;
+
+    pointer-events: none;
+    z-index: 40;
+}
+
+/* =================================
+   POPUP WINDOW
+================================= */
+
+.window {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 8px;
+    text-align: center;
+
+    background: #f5cfd4;
+    border: 9px solid #c77c7c;
+    border-radius: 8px;
+
+    box-shadow: 5px 6px #e6a5a5;
+
+    animation: windowPop .65s cubic-bezier(.16, 1, .3, 1);
+}
+
+@keyframes windowPop {
+    from {
+        opacity: 0;
+        transform: scale(.82);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.window-header {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 8px;
+
+    border-bottom: 5px solid #c77c7c;
+
+    color: #b96c75;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.hearts {
+    padding: 10px;
+    color: #bd7778;
+    font-size: 38px;
+}
+
+.content {
+    min-height: 280px;
+    padding: 25px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 6px solid #c77c7c;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #f5dce0,
+        #f5dce0 5px,
+        #f0cbd2 5px,
+        #f0cbd2 10px
+    );
+}
+
+.question {
+    margin-bottom: 15px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.cat {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 15px auto;
+}
+
+.cat img {
+    width: 230px;
+    max-width: 85%;
+    height: auto;
+    object-fit: contain;
+    animation: catFloat 2s ease-in-out infinite;
+}
+
+@keyframes catFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.buttons {
+    position: relative;
+    width: 270px;
+    height: 75px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 9px 17px;
+
+    color: #a95f6b;
+    background: #f8dfe2;
+
+    border: 4px solid #c77c7c;
+    box-shadow: 3px 3px #b87878;
+    border-radius: 3px;
+
+    font: bold 20px monospace;
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.btn:hover {
+    background: #fff0f1;
+    transform: scale(1.06);
+}
+
+#yesBtn {
+    position: absolute;
+    left: 15px;
+    top: 0;
+}
+
+#noBtn {
+    position: absolute;
+    left: 155px;
+    top: 0;
+
+    transition:
+        left .18s ease-out,
+        top .18s ease-out;
+}
+
+/* =================================
+   FINAL SCREEN
+================================= */
+
+.final-title {
+    font-size: 27px;
+    font-weight: bold;
+    animation: fadeUp .8s ease;
+}
+
+.final-cat {
+    font-size: 85px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.final-message {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.8;
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+
+    .envelope {
+        width: 140px;
+        height: 95px;
+    }
+
+    .first-text {
+        font-size: 21px;
+    }
+
+    #basketContainer {
+        width: 185px;
+        height: 185px;
+        bottom: 20px;
+    }
+
+    #loadedMango {
+        width: 58px;
+        height: 58px;
+        bottom: 115px;
+    }
+
+    #projectile {
+        width: 58px;
+        height: 58px;
+    }
+
+    .window {
+        max-width: 350px;
+    }
+
+    .question {
+        font-size: 16px;
+    }
+
+    .cat {
+        font-size: 75px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
